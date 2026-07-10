@@ -281,7 +281,7 @@ function atualizarProgressoMestre() {
         "mensagemEstrela"
     );
 
-     if (pontosAcumulados >= 50000) {
+     if (pontosAcumulados >= 30000) {
 
     barra.innerHTML =
         "🌟 ESTRELA DOURADA";
@@ -636,7 +636,7 @@ function iniciarJogo() {
     atualizarColecaoHerois();
     atualizarMapa();   // ← aqui
 
-bossHP = 120;
+bossHP = 100;
 document.getElementById("bossSection")
     .style.display = "none";
 
@@ -867,7 +867,7 @@ verificarEstrela();
 
 let medalha = "";
 
-if (pontos >= 12000) {
+if (pontos >= 10000) {
 
     medalha = "🥇 MEDALHA DE OURO";
 
@@ -876,7 +876,7 @@ if (pontos >= 12000) {
         medalhasColecao.push("🥇");
     }
 
-} else if (pontos >= 6000) {
+} else if (pontos >= 5000) {
 
     medalha = "🥈 MEDALHA DE PRATA";
 
