@@ -1,0 +1,952 @@
+/* ===== CONFIGURAÇÕES GERAIS ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+    background: radial-gradient(circle at top, #1b5e20, #0d3b66);
+}
+
+.screen{
+    max-width: 900px;
+    margin: auto;
+    background: rgba(0,0,0,0.25);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+}
+
+/* ===== TELAS ===== */
+
+.screen{
+    max-width:900px;
+    margin:auto;
+}
+
+
+/* ===== TÍTULOS ===== */
+
+h1{
+    font-size:3rem;
+    color:#0d5c2f;
+    margin-bottom:20px;
+}
+
+h2{
+    margin:15px 0;
+
+}
+
+h3{
+    margin-bottom:10px;
+}
+
+/* ===== TELA INICIAL ===== */
+
+#startScreen p{
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+/* ===== AVATARES ===== */
+
+#avatarSelect{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:20px 0;
+}
+
+.avatarBtn{
+    padding:15px;
+    font-size:1.8rem;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+
+    background:#ffffff;
+    transition:0.3s;
+}
+
+.avatarBtn:hover{
+    transform:scale(1.08);
+}
+
+.avatarSelecionado{
+    background:#90ee90;
+}
+
+/* ===== INPUT ===== */
+
+input{
+    padding:12px;
+    width:100%;
+    max-width:250px;
+    border-radius:10px;
+    border:none;
+}
+
+/* ===== BOTÕES ===== */
+
+button{
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#startBtn{
+    background:#28a745;
+    color:white;
+}
+
+/* ===== INVENTÁRIO ===== */
+
+#inventory{
+
+    margin:20px 0;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(150px,1fr));
+
+    gap:10px;
+}
+
+#inventory div{
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    font-weight:bold;
+
+    font-size:1.1rem;
+
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+}
+
+#heroes{
+    margin:20px 0;
+}
+
+#heroCollection{
+    font-size:2.5rem;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+/* ===== MAPA ===== */
+
+#map{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:10px;
+
+    margin:20px 0;
+}
+
+.stage{
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    width:170px;
+
+    box-shadow:0 2px 5px rgba(0,0,0,0.15);
+}
+
+.active{
+
+    background:#90ee90;
+
+    border:3px solid #2e8b57;
+
+    transform:scale(1.05);
+
+    animation:pulsar 1s infinite;
+}
+
+.completed {
+
+    background: #4CAF50 !important;
+
+    color: white;
+
+    border: 3px solid white;
+
+    box-shadow: 0 0 15px #4CAF50;
+}
+
+/* ===== HISTÓRIA ===== */
+
+#storyBox{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    margin:20px 0;
+
+    box-shadow:0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* ===== PERGUNTA ===== */
+
+#questionArea{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    margin:20px 0;
+
+    box-shadow:0 2px 5px rgba(0,0,0,0.15);
+}
+
+#question{
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+}
+
+/* ===== RESPOSTAS ===== */
+
+#answers{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+}
+
+.answerBtn{
+
+    background:#4CAF50;
+
+    color:white;
+
+    font-size:1.8rem;
+
+    font-weight:bold;
+
+    min-height:80px;
+
+    border-radius:20px;
+}
+/* ===== FEEDBACK ===== */
+
+#message{
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+
+    min-height:40px;
+}
+
+/* ===== CHEFÃO ===== */
+
+#bossSection{
+
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+}
+
+#bossBar{
+    width: 100%;
+    max-width: 500px;
+    height: 30px;
+    background: #ddd;
+    border-radius: 20px;
+    border: 3px solid yellow;
+    overflow: hidden;
+    margin: 10px auto;
+}
+
+#bossHP{
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, red, darkred);
+    transition: width 0.4s ease;
+}
+
+#bossText{
+
+    margin-top:10px;
+
+    font-weight:bold;
+
+    font-size:1.2rem;
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #startScreen,
+    #gameScreen,
+    #victoryScreen,
+    #caixaVitoria {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .answerBtn {
+        width: 100%;
+        font-size: 22px;
+        margin: 5px 0;
+    }
+
+    #painelColecoes {
+        flex-direction: column;
+    }
+
+    #galeriaMedalhas,
+    #progressoMestre {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #imagemFinal {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .levelBtn {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    input {
+        width: 95%;
+        box-sizing: border-box;
+    }
+
+
+#storyText,
+#message{
+    font-size:1.4rem;
+}
+
+    #answers{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ===== VISUAL APP MOBILE ===== */
+
+.screen{
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(5px);
+
+    border-radius:20px;
+
+    padding:15px;
+}
+
+header{
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+
+    margin-bottom:15px;
+}
+@keyframes walk{
+    0%{ transform: translateY(0px) scale(1); }
+    50%{ transform: translateY(-6px) scale(1.05); }
+    100%{ transform: translateY(0px) scale(1); }
+}
+
+.andando{
+    animation: walk 0.4s infinite;
+}
+@keyframes pulsar{
+
+}
+
+/* ===== MAPA ===== */
+
+#map{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:20px 0;
+    position:relative;
+}
+
+.stage{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    width:170px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* ===== AVATAR NO MAPA ===== */
+
+#playerMapAvatar{
+    position:absolute;
+    font-size:2.5rem;
+    z-index:1000;
+
+    transition: left 0.8s cubic-bezier(.25,.8,.25,1),
+                top 0.8s cubic-bezier(.25,.8,.25,1);
+
+    filter: drop-shadow(0 0 5px yellow);
+}
+
+/* ===== ANIMAÇÃO DE CAMINHADA ===== */
+
+@keyframes andar{
+    0%{ transform: translateY(0px); }
+    50%{ transform: translateY(-5px); }
+    100%{ transform: translateY(0px); }
+}
+
+.andando{
+    animation: andar 0.4s infinite;
+}
+
+/* ===== PULSAR DA FASE ATIVA ===== */
+
+@keyframes pulsar{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.05); }
+    100%{ transform: scale(1); }
+}
+
+@keyframes shake{
+    0%{ transform: translate(0,0); }
+    25%{ transform: translate(-5px,2px); }
+    50%{ transform: translate(5px,-2px); }
+    75%{ transform: translate(-3px,2px); }
+    100%{ transform: translate(0,0); }
+}
+
+.boss-hit{
+    animation: shake 0.3s;
+}
+
+.boss-flash{
+    filter: brightness(2);
+}
+
+/* ===== BARRA DE VIDA DO JOGADOR ===== */
+
+#playerBar{
+
+    width:100%;
+
+    height:18px;
+
+    background:#ddd;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:5px;
+}
+
+#playerHP{
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+        to right,
+        limegreen,
+        green
+    );
+
+    transition:0.5s;
+}
+body{
+    text-transform: uppercase;
+}
+
+/* ===== HERÓIS RESGATADOS ===== */
+
+#heroes{
+
+    margin:20px 0;
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    box-shadow:0 2px 5px rgba(0,0,0,0.15);
+}
+
+#heroCollection{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.heroMini{
+
+    width:70px;
+
+    height:auto;
+
+    transition:0.3s;
+
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+}
+
+#bossImage{
+
+    width:200px;
+    display:block;
+    margin:0 auto;
+}
+
+@keyframes bossPulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+#victoryScreen{
+
+    text-align:center;
+
+    background:rgba(0,0,0,0.75);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-top:20px;
+
+    color:white;
+}
+
+#victoryScreen h1{
+
+    color:#2e7d32;
+}
+
+#victoryHeroes{
+
+    margin:20px 0;
+}
+
+#victoryScreen button{
+
+    padding:15px 25px;
+
+    font-size:1.1rem;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+}
+
+#levelSelect{
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+
+    margin-bottom:15px;
+}
+
+.levelBtn{
+
+    width:120px;
+
+    padding:8px;
+
+    border:none;
+    border-radius:12px;
+
+    cursor:pointer;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    font-size:12px;
+}
+
+.levelHero{
+
+    width:50px;
+    height:50px;
+
+    object-fit:contain;
+}
+
+.levelBtn span{
+
+    font-size:12px;
+    font-weight:bold;
+
+    text-align:center;
+}
+
+.levelBtn small{
+
+    font-size:10px;
+
+    text-align:center;
+}
+
+.levelBtn.selected{
+
+    border:3px solid gold;
+}
+
+.avatarImg{
+
+    width:60px;
+    height:60px;
+
+    object-fit:contain;
+}
+
+.avatarBtn{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    padding:10px;
+
+    border-radius:12px;
+}
+
+.avatarBtn.selected{
+
+    border:3px solid gold;
+
+    transform:scale(1.05);
+}
+
+.danoBoss{
+
+    animation: tremerBoss 0.4s;
+}
+
+@keyframes tremerBoss{
+
+    0%   { transform: translateX(0); }
+
+    20%  { transform: translateX(-10px); }
+
+    40%  { transform: translateX(10px); }
+
+    60%  { transform: translateX(-10px); }
+
+    80%  { transform: translateX(10px); }
+
+    100% { transform: translateX(0); }
+}
+
+#startBtn{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    margin-top:20px;
+}
+
+#startBtn:hover{
+
+    transform:scale(1.05);
+
+    transition:.3s;
+}
+
+
+#bossDamage{
+    position:absolute;
+    font-size:40px;
+    font-weight:bold;
+    color:red;
+    opacity:0;
+    transition:all .6s ease;
+    pointer-events:none;
+}
+
+.danoFlutuante{
+
+    animation: subirDano 1s forwards;
+}
+
+@keyframes subirDano{
+
+    0%{
+
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    100%{
+        
+        opacity:0;
+        transform:translateY(-40px);
+    }
+}
+
+#caixaVitoria{
+
+    max-width: 900px;
+
+    margin: 20px auto;
+
+    padding: 25px;
+
+    background: rgba(30,30,30,0.9);
+
+    color:white;
+
+    border-radius: 20px;
+
+    border: 4px solid gold;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+
+    text-align: center;
+}
+
+#imagemFinal{
+
+    max-width:1200px;
+
+    width:100%;
+
+    border-radius:25px;
+
+    border:5px solid gold;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+
+    display:block;
+
+    margin:20px auto;
+}
+
+#medalhaFinal{
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    margin-top: 15px;
+}
+
+#galeriaMedalhas,
+#progressoMestre{
+
+    flex:1;
+
+    background:#fff8dc;
+
+    border:3px solid gold;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    text-align:center;
+
+    width:45%;
+}
+
+
+#barraEstrela {
+
+    text-align: center;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+#rodape {
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    padding: 15px;
+
+    color: white;
+
+    font-size: 11px;
+
+    opacity: 0.8;
+}
+
+#startScreen h1{
+    font-size: 42px;
+    text-align: center;
+    color: #FFD700;
+    text-shadow: 2px 2px 5px #000;
+    margin-bottom: 20px;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+}
+
+#painelColecoes{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:stretch;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+html,
+body{
+
+    width:100%;
+
+    overflow-x:hidden;
+}
+
+@media (max-width:768px){
+
+    #painelColecoes{
+
+        flex-direction:column;
+
+        align-items:center;
+    }
+
+    #galeriaMedalhas,
+    #progressoMestre{
+
+        width:100%;
+
+        max-width:320px;
+    }
+
+    #startScreen h1{
+
+        font-size:22px;
+
+        line-height:1.1;
+    }
+}
+
+@media (max-width:768px){
+
+    .stage{
+
+        width:120px;
+
+        font-size:12px;
+
+        padding:10px;
+    }
+
+}
+@media (max-width:768px){
+
+    .heroMini{
+
+        width:40px;
+    }
+
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ilha das Multiplicações</title>
+
+<link rel="stylesheet" href="style.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#FFD700">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="apple-mobile-web-app-title" content="Ilha da Multiplicação">
+
+<link rel="apple-touch-icon" href="img/icon-192.png">
+
+
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<div id="startScreen" class="screen">
+
+    <h1>🌴 ILHA DA<br>
+         MULTIPLICAÇÃO</h1>
+
+    <p>
+        
+💥 O VILÃO QUEBRA-TUDO INVADIU O MUNDO DAS FRAÇÕES!
+
+PROTETORES DE FRACTERRA FORAM APRISIONADOS EM UMA ILHA...
+
+...
+    </p>
+        
+    <h2>Escolha seu Avatar</h2>
+
+<div id="avatarSelect">
+
+    <button class="avatarBtn" onclick="selecionarAvatar('🧑‍🔬', this)">
+        <img src="img/pesquisadora.png" class="avatarImg">
+        <span>Pesquisadora</span>
+    </button>
+
+    <button class="avatarBtn" onclick="selecionarAvatar('🧗', this)">
+        <img src="img/aventureiro.png" class="avatarImg">
+        <span>Aventureiro</span>
+    </button>
+
+    <button class="avatarBtn" onclick="selecionarAvatar('🧭', this)">
+        <img src="img/explorador.png" class="avatarImg">
+        <span>Explorador</span>
+    </button>
+
+</div>
+    
+<h2>Escolha seu Mentor</h2>
+
+<div id="levelSelect">
+
+    <button class="levelBtn"
+        onclick="selecionarNivel(1, this)">
+
+        <img src="img/capitao.png"
+             class="levelHero">
+
+        <span>Capitão Meio</span>
+
+        <small>Tabuadas 2 a 5</small>
+
+    </button>
+
+    <button class="levelBtn"
+        onclick="selecionarNivel(2, this)">
+
+        <img src="img/equivalencia.png"
+             class="levelHero">
+
+        <span>Senhora Equivalência</span>
+
+        <small>Tabuadas 6 a 8</small>
+
+    </button>
+
+    <button class="levelBtn"
+        onclick="selecionarNivel(3, this)">
+
+        <img src="img/comparador.png"
+             class="levelHero">
+
+        <span>Guardião Comparador</span>
+
+        <small>Tabuadas 9 a 12</small>
+
+    </button>
+
+    <button class="levelBtn"
+        onclick="selecionarNivel(4, this)">
+
+        <img src="img/operador.png"
+             class="levelHero">
+
+        <span>Mestre Operador</span>
+
+        <small>Todas as tabuadas</small>
+
+    </button>
+
+</div>
+
+<br><br>
+
+    <input
+        type="text"
+        id="playerName"
+        placeholder="Digite seu nome">
+
+    <br><br>
+
+   
+    <div id="painelColecoes">
+
+    <section id="galeriaMedalhas">
+
+        <h3>🏆 GALERIA DE MEDALHAS</h3>
+
+        <div id="colecaoMedalhas">
+            Nenhuma medalha conquistada
+        </div>
+
+    </section>
+
+    <section id="progressoMestre">
+
+        <h3>🏆 DESAFIO LENDÁRIO</h3>
+       
+
+        <div id="barraEstrela"></div>
+
+        <div id="mensagemEstrela"></div>
+
+    </section>
+
+</div>
+
+    <button id="startBtn" onclick="iniciarJogo()">
+        ▶ Iniciar Aventura
+    </button>
+
+</div>
+
+<!-- TELA DO JOGO -->
+<div id="gameScreen" class="screen" style="display:none;">
+
+    <!-- CABEÇALHO -->
+    <header>
+
+        <h2 id="playerInfo">que Jogador</h2>
+        
+    </header>
+
+
+    <!-- INVENTÁRIO -->
+    <section id="inventory">
+
+        <div>🪵 Madeira: <span id="wood">0</span></div>
+
+        <div>🧵 Corda: <span id="rope">0</span></div>
+
+        <div>🍎 Alimentos: <span id="food">0</span></div>
+
+        <div>❤️ Energia:<span id="life">5</span></div>
+        
+        <div> Pontos: <span id="points">0</span></div>
+
+    </section>
+    <!-- HEROIS -->
+
+    <div id="heroCollection">
+
+    ❓ ❓ ❓ ❓
+
+</div>
+
+    <!-- MAPA -->
+    <section id="mapArea">
+        
+        <h2>🗺️ Mapa da Ilha</h2>
+
+<div id="map">
+
+    <div id="playerMapAvatar">🧒</div>
+
+    <div id="fase1" class="stage active">
+        🏖️ Praia dos Cocos
+    </div>
+
+    <div class="trilha">⬇</div>
+
+    <div id="fase2" class="stage">
+        🌴 Floresta da Multiplicação
+    </div>
+
+    <div class="trilha">⬇</div>
+
+    <div id="fase3" class="stage">
+        ⛰️ Montanha dos Desafios
+    </div>
+
+    <div class="trilha">⬇</div>
+
+    <div id="fase4" class="stage">
+        🛠️ Oficina da Jangada
+    </div>
+
+    <div class="trilha">⬇</div>
+
+    <div id="fase5" class="stage">
+        🏰 Castelo do Quebra-tudo></div>
+        </div> <!-- fecha map -->
+</section> <!-- fecha mapArea -->
+    
+
+    <!-- HISTÓRIA -->
+    <section id="storyBox">
+
+        <h3>📜 Missão</h3>
+
+            <p id="storyText">
+        INICIANDO A MISSÃO...
+        </p>
+
+    </section>
+
+    <!-- ÁREA DA PERGUNTA -->
+    <section id="questionArea">
+
+        <h2 id="question">
+            Quanto é 3 × 4?
+        </h2>
+
+        <div id="answers">
+
+            <button class="answerBtn">12</button>
+
+            <button class="answerBtn">10</button>
+
+            <button class="answerBtn">16</button>
+
+            <button class="answerBtn">14</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEEDBACK -->
+    <section id="feedback">
+
+        <p id="message"></p>
+
+    </section>
+
+<section id="bossSection" style="display:none;">
+
+    <img
+        src="img/quebra-tudo.png"
+        id="bossImage">
+
+    <div id="bossDamage"></div>
+    <h2>💥 QUEBRA-TUDO</h2>
+
+    <div id="bossBar">
+        <div id="bossHP"></div>
+    </div>
+
+    <p id="bossText">VIDA DO QUEBRA-TUDO: 100</p>
+
+</section>
+
+<!-- TELA DE VITÓRIA -->
+
+<section id="victoryScreen" style="display:none;">
+
+    <h1>🏆 HERÓI DE FRACTERRA</h1>
+
+    <div id="caixaVitoria">
+
+        <p id="victoryText"></p>
+
+        <div id="medalhaFinal"></div>
+
+    </div>
+
+    <div id="victoryHeroes">
+
+    <img
+    id="imagemFinal"
+    src="img/final-pesquisadora.png">
+
+</div>
+
+    <button onclick="reiniciarJogo()" id="restartBtn">
+        🔄 JOGAR NOVAMENTE
+    </button>
+
+</section>
+
+<audio id="somAcerto">
+    <source src="sons/acerto.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="somErro">
+    <source src="sons/erro.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="somVitoria">
+    <source src="sons/vitoria.mp3" type="audio/mpeg">
+</audio>
+
+<footer id="rodape">
+
+    🎮 Ilha das Multiplicações<br>
+
+    Desenvolvido por<br>
+
+    Profª Jacqueline Genovez - 2026
+
+</footer>
+
+<script src="script.js"></script>
+
+<button onclick="resetarDados()">
+    🔄 Resetar Pontos
+</button>
+    
+</body>
+    
