@@ -187,7 +187,7 @@ function verificarHerois() {
         atualizarHerois();
     }
 
-    if (acertos >= 25 &&
+    if (acertos >= 30 &&
         !heroisResgatados.includes("Mestre Operador")) {
 
         heroisResgatados.push("Mestre Operador");
@@ -808,7 +808,7 @@ if (faseAtual === 5) {
             conquistas.push("👑 GUARDIÃO DE FRACTERRA");
         }
         // Estrela Dourada
-        if (pontos >= 50000) {
+        if (pontos >= 25000) {
             conquistas.push(
         "⭐ MESTRE DAS MULTIPLICAÇÕES"
     );
@@ -867,7 +867,7 @@ verificarEstrela();
 
 let medalha = "";
 
-if (pontos >= 10000) {
+if (pontos >= 2400) {
 
     medalha = "🥇 MEDALHA DE OURO";
 
@@ -876,7 +876,7 @@ if (pontos >= 10000) {
         medalhasColecao.push("🥇");
     }
 
-} else if (pontos >= 5000) {
+} else if (pontos >= 1200) {
 
     medalha = "🥈 MEDALHA DE PRATA";
 
